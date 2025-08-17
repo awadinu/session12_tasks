@@ -1,0 +1,71 @@
+
+
+
+<section>
+
+    <h2>Sign Up</h2>
+
+    <form #signUpForm="ngForm" (ngSubmit)="onSubmit()">
+
+        <div>
+            <label for="name"> Name </label>
+            <input type="text" name="name" ngModel #nameRef="ngModel" required minLength="3">
+            @if(nameRef.invalid && nameRef.touched){
+                <p>Name is required with minimum length 3</p>
+            }
+        </div>
+
+        <div>
+            <label for="email"> Email </label>
+            <input type="email" name="email" ngModel #emailRef="ngModel" required email>
+            @if(emailRef.invalid && emailRef.touched){
+                <p>Valid email is required</p>
+            }
+        </div>
+
+        <div>
+            <label for="password"> Password</label>
+            <input type="password" name="password" ngModel #passwordRef="ngModel" required minLength="8">
+            @if(passwordRef.invalid && passwordRef.touched){
+                <p>Password is required with minimum length 8</p>
+            }
+        </div>
+
+        <div>
+            <label for="confirmPassword"> Confirm Password</label>
+            <input 
+                type="password" 
+                name="confirmPassword" 
+                ngModel
+                #confirmPasswordRef="ngModel" 
+                required 
+                minLength="8"
+                />
+            @if(confirmPasswordRef.invalid && confirmPasswordRef.touched){
+                <p>Confirm Password is required with minimum length 8</p>
+            }
+
+            @if(passwordMismatch){
+                <p>Passwords do not match</p>
+            }
+        </div>
+
+        <div>
+            <label for="photo"> Photo </label>
+            <input type="file" (change)="onFileSelected($event)" accept="image/*">
+            @if(!selectedFileName){
+                <p>*No file chosen</p>
+            }
+        </div>
+
+        <button type="submit">
+            Create Account
+        </button>
+        @if(error){
+            <p>{{error}}</p>
+        }
+
+
+    </form>
+    
+</section>

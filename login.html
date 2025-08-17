@@ -1,0 +1,36 @@
+<section class="container" [class.touched.form]="jobForm.touched">
+  <header>Job Application Form</header>
+
+  <form class="form" #jobForm="ngForm" (ngSubmit)="onSubmit()">
+    <div class="column">
+ 
+      <div class="input-box">
+        <input type="email" placeholder="Email Address" name="email" ngModel #emailRef="ngModel" required email/>
+
+        @if(emailRef.invalid && emailRef.touched) {
+          <div>
+            <small>"Valid email is required"</small>
+          </div>
+        }
+      </div>
+
+      <div class="input-box">
+        <input type="password" placeholder="Password" name="password" ngModel #passwordRef="ngModel" required minlength="8"/>
+        
+        @if(passwordRef.invalid && passwordRef.touched) {
+          <div>
+            <small>"Password is required (minimum 8 characters)"</small>
+          </div>
+        }
+      </div>
+
+    </div>
+
+    <input 
+        type="submit" 
+        value="Submit Application" 
+        class="submit-btn" 
+        [disabled]="!jobForm.valid" 
+        [style.background-color]="!jobForm.valid ? 'gray' : 'blue'"/>
+  </form>
+</section>
